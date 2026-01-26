@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سوق البلد - منصة أردنية لبيع المنتجات البلدية الأصيلة من أمهات ومزارعين أردنيين">
+  <meta name="keywords" content="منتجات بلدية، ألبان، أجبان، منسف، مسخن، خضار عضوية، الأردن">
+  <title>سوق البلد | منتجات بلدية أصيلة من قلب الأردن</title>
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ========== Navigation Bar ========== -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="#home" class="logo" onclick="scrollToSection('home'); return false;">
+        <span class="logo-icon">🛒</span>
+        <span>سوق البلد</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active" data-section="home"
+            onclick="scrollToSection('home'); return false;">الرئيسية</a></li>
+        <li><a href="#featured" class="nav-link" data-section="featured"
+            onclick="scrollToSection('featured'); return false;">المميزة</a></li>
+        <li><a href="#products" class="nav-link" data-section="products"
+            onclick="scrollToSection('products'); return false;">المنتجات</a></li>
+        <li><a href="#heritage-box" class="nav-link" data-section="heritage-box"
+            onclick="scrollToSection('heritage-box'); return false;">الصندوق التراثي</a></li>
+        <li><a href="#about" class="nav-link" data-section="about" onclick="scrollToSection('about'); return false;">من
+            نحن</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div class="cart-icon-wrapper" onclick="toggleCart()">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== Hero Section ========== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">سوق البلد</h1>
+        <p class="hero-subtitle">
+          منصة أردنية أصيلة تربطك بمنتجات بلدية طازجة من أمهات ومزارعين أردنيين<br>
+          كل منتج له قصة... وكل قصة لها نكهة
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-lg" onclick="scrollToSection('products')">
+            🛍️ تسوق الآن
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="scrollToSection('heritage-box')">
+            📦 الصندوق التراثي الشهري
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Featured Products Section ========== -->
+  <section id="featured">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">المنتجات المميزة</h2>
+        <p class="section-subtitle">
+          مختارات خاصة من أجود المنتجات البلدية الأصيلة
+        </p>
+      </div>
+
+      <div class="product-grid" id="featuredGrid">
+        <!-- Products will be loaded by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== All Products Section ========== -->
+  <section id="products" style="background: var(--color-cream);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">جميع المنتجات</h2>
+        <p class="section-subtitle">
+          تصفح مجموعتنا الكاملة من المنتجات البلدية الطازجة
+        </p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter">
+        <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+        <button class="filter-btn" onclick="filterProducts('dairy')">ألبان وأجبان</button>
+        <button class="filter-btn" onclick="filterProducts('vegetables')">خضار وفواكه</button>
+        <button class="filter-btn" onclick="filterProducts('traditional')">أكل تراثي</button>
+        <button class="filter-btn" onclick="filterProducts('grains')">منتجات الحبوب</button>
+        <button class="filter-btn" onclick="filterProducts('dates')">التمور</button>
+        <button class="filter-btn" onclick="filterProducts('herbs')">الأعشاب والتوابل</button>
+        <button class="filter-btn" onclick="filterProducts('handicrafts')">المنتجات الأساسية الأردنية</button>
+      </div>
+
+      <div class="product-grid" id="productsGrid">
+        <!-- Products will be loaded by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Heritage Box Section ========== -->
+  <section id="heritage-box">
+    <div class="container container-narrow">
+      <div class="section-header">
+        <h2 class="section-title">الصندوق التراثي الشهري</h2>
+        <p class="section-subtitle">
+          اشترك واستقبل كل شهر مجموعة مختارة من المنتجات البلدية الأصيلة
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+        <div>
+          <img src="assets/images/heritage_box_monthly_1766495900099.png" alt="الصندوق التراثي"
+            style="width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);"
+            onerror="this.src='assets/images/dairy_products_labneh_1766495842378.png'">
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <h3 style="color: var(--color-petra-rose); margin-bottom: 1rem;">ماذا يحتوي الصندوق؟</h3>
+          <ul style="list-style: none; padding: 0;">
+            <li
+              style="padding: 0.75rem; background: var(--color-cream); margin-bottom: 0.5rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.5rem;">🧀</span>
+              <span>منتجات ألبان وأجبان طازجة</span>
+            </li>
+            <li
+              style="padding: 0.75rem; background: var(--color-cream); margin-bottom: 0.5rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.5rem;">🥬</span>
+              <span>خضار وفواكه موسمية عضوية</span>
+            </li>
+            <li
+              style="padding: 0.75rem; background: var(--color-cream); margin-bottom: 0.5rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.5rem;">🍲</span>
+              <span>أكلة تراثية جاهزة أو نصف جاهزة</span>
+            </li>
+            <li
+              style="padding: 0.75rem; background: var(--color-cream); margin-bottom: 0.5rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.5rem;">📖</span>
+              <span>بطاقات بقصص الصناع ووصفات تقليدية</span>
+            </li>
+          </ul>
+
+          <div
+            style="background: linear-gradient(135deg, var(--color-petra-rose), var(--color-terracotta)); color: white; padding: 2rem; border-radius: var(--radius-lg); margin-top: 1.5rem; text-align: center;">
+            <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.5rem;">اشتراك شهري</div>
+            <div style="font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">45 <span
+                style="font-size: 1.5rem;">دينار</span></div>
+            <div style="font-size: 0.85rem; opacity: 0.9;">شامل التوصيل المجاني</div>
+          </div>
+
+          <button class="btn btn-primary btn-lg mt-3" style="width: 100%;"
+            onclick="alert('ميزة الاشتراك قريباً! تواصل معنا عبر الواتساب: 0772598983')">
+            📦 اشترك الآن
+          </button>
+        </div>
+      </div>
+
+      <div
+        style="background: var(--color-off-white); padding: 2rem; border-radius: var(--radius-lg); border-right: 4px solid var(--color-desert-sand);">
+        <h4 style="color: var(--color-desert-sand); margin-bottom: 1rem;">كيف يعمل الاشتراك؟</h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center;">
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">1️⃣</div>
+            <h5 style="margin-bottom: 0.5rem;">اشترك</h5>
+            <p style="font-size: 0.9rem; color: var(--color-dark-gray);">اختر خطة الاشتراك المناسبة لك</p>
+          </div>
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">2️⃣</div>
+            <h5 style="margin-bottom: 0.5rem;">استقبل</h5>
+            <p style="font-size: 0.9rem; color: var(--color-dark-gray);">يصلك الصندوق كل شهر في موعد ثابت</p>
+          </div>
+          <div>
+            <div style="font-size: 3rem; margin-bottom: 0.5rem;">3️⃣</div>
+            <h5 style="margin-bottom: 0.5rem;">استمتع</h5>
+            <p style="font-size: 0.9rem; color: var(--color-dark-gray);">اكتشف منتجات جديدة وقصص ملهمة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== About Section ========== -->
+  <section id="about" style="background: var(--color-cream);">
+    <div class="container container-narrow">
+      <div class="section-header">
+        <h2 class="section-title">من نحن</h2>
+        <p class="section-subtitle">
+          قصة سوق البلد ورسالتنا في دعم المنتج المحلي الأصيل
+        </p>
+      </div>
+
+      <div
+        style="background: white; padding: 3rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); margin-bottom: 2rem;">
+        <h3 style="color: var(--color-petra-rose); margin-bottom: 1.5rem; text-align: center;">رسالتنا</h3>
+        <p
+          style="font-size: 1.125rem; line-height: 2; text-align: center; color: var(--color-deep-earth); margin-bottom: 2rem;">
+          سوق البلد ليس مجرد متجر إلكتروني، بل منصة تربط المستهلك الأردني بجذوره وتراثه الغذائي الأصيل.
+          نؤمن بأن كل منتج له قصة، وكل صانع له حكاية تستحق أن تُروى.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;">
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🌾</div>
+            <h4 style="color: var(--color-olive-green); margin-bottom: 0.5rem;">دعم المزارعين</h4>
+            <p style="font-size: 0.9rem; color: var(--color-dark-gray);">نوفر منصة مباشرة للمزارعين والصناع المحليين</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">✨</div>
+            <h4 style="color: var(--color-olive-green); margin-bottom: 0.5rem;">جودة أصيلة</h4>
+            <p style="font-size: 0.9rem; color: var(--color-dark-gray);">منتجات طازجة بطرق تقليدية موروثة</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🤝</div>
+            <h4 style="color: var(--color-olive-green); margin-bottom: 0.5rem;">تواصل مجتمعي</h4>
+            <p style="font-size: 0.9rem; color: var(--color-dark-gray);">نحكي قصص الصناع ونحتفي بتراثنا</p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="background: linear-gradient(135deg, var(--color-deep-earth), var(--color-warm-brown)); color: white; padding: 2.5rem; border-radius: var(--radius-lg); text-align: center;">
+        <h3 style="color: var(--color-desert-sand); margin-bottom: 1rem;">تواصل معنا</h3>
+        <p style="margin-bottom: 1.5rem; opacity: 0.9;">نسعد بخدمتك والإجابة على استفساراتك</p>
+        <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+          <a href="tel:+962772598983"
+            style="color: white; display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem;">
+            📞 0772-598-983
+          </a>
+          <a href="mailto:info@souqalbalad.jo"
+            style="color: white; display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem;">
+            ✉️ info@souqalbalad.jo
+          </a>
+          <a href="#" style="color: white; display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem;">
+            📍 عمّان، الأردن
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>سوق البلد</h3>
+          <p>منصة أردنية أصيلة للمنتجات البلدية الطازجة من قلب الأردن</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="#home" onclick="scrollToSection('home'); return false;">الرئيسية</a>
+          <a href="#products" onclick="scrollToSection('products'); return false;">المنتجات</a>
+          <a href="#heritage-box" onclick="scrollToSection('heritage-box'); return false;">الصندوق التراثي</a>
+          <a href="#about" onclick="scrollToSection('about'); return false;">من نحن</a>
+        </div>
+
+        <div class="footer-section">
+          <h3>خدماتنا</h3>
+          <a href="#">التوصيل المحلي</a>
+          <a href="#">الدفع الآمن</a>
+          <a href="#">الدفع عند الاستلام</a>
+          <a href="#">الاشتراك الشهري</a>
+        </div>
+
+        <div class="footer-section">
+          <h3>تابعنا</h3>
+          <a href="#">فيسبوك</a>
+          <a href="#">إنستغرام</a>
+          <a href="#">واتساب</a>
+          <a href="#">تيك توك</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 سوق البلد. جميع الحقوق محفوظة. صُنع بحب في الأردن 🇯🇴</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== Shopping Cart Sidebar ========== -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3 class="cart-title">سلة التسوق</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+
+    <div class="cart-empty" id="cartEmpty">
+      <p style="font-size: 3rem; margin-bottom: 1rem;">🛒</p>
+      <p>السلة فارغة</p>
+      <p style="font-size: 0.9rem;">ابدأ بإضافة منتجات من المتجر</p>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items will be loaded by JavaScript -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>المجموع:</span>
+        <span id="cartTotal">0.00 دينار</span>
+      </div>
+      <button class="btn btn-primary btn-lg" style="width: 100%;" onclick="proceedToCheckout()">
+        ✓ إتمام الطلب
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== Product Detail Modal ========== -->
+  <div class="modal" id="productModal">
+    <div class="modal-backdrop" onclick="closeProductModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProductModal()">✕</button>
+      <div id="productModalBody" style="padding: 2rem;">
+        <!-- Product details will be loaded by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Checkout Modal ========== -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-backdrop" onclick="closeCheckoutModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCheckoutModal()">✕</button>
+      <div id="checkoutModalBody" style="padding: 2rem;">
+        <!-- Checkout form will be loaded by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== JavaScript Files ========== -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
